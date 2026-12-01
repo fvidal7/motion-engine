@@ -1,0 +1,20 @@
+node_modules/
+.claude/
+
+# Filmes de clientes e material de marca (ficam só na máquina)
+films/
+assets/
+refs/
+audio/
+out/
+docs/
+grafbelo.html
+grafbelo.assets.js
+ostrao.html
+ostrao.assets.js
+cues_grafbelo.json
+
+# Mídia gerada
+*.mp4
+*.wav
+*.mp3

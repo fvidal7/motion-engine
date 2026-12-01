@@ -1,0 +1,47 @@
+<style>html,body{margin:0;background:#141413}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script src="lib/motion.js"></script>
+<script>
+// clamp, spring, rng, track, indicator, swapAlpha, loopT, stage come from lib/motion.js
+const { W, H, g, frame } = stage(document.getElementById('c'));   // 1080×1920 unless the URL says otherwise
+const DUR = 15;
+const U = Math.min(W, H) / 1080;                   // 1 unit = 1 px when the short side is 1080
+
+const SCENES = [
+  { from: 0, to: 3, draw(t) {                        // kinetic title
+      const s = spring(t - 0.1, 220, 22);
+      g.save(); g.translate(W / 2, H / 2); g.scale(0.6 + 0.4 * s, 0.6 + 0.4 * s);
+      g.globalAlpha = clamp(t * 4);
+      g.fillStyle = '#F0EEE6'; g.font = `700 ${190 * U}px "Source Serif 4", serif`;
+      g.textAlign = 'center'; g.fillText('MOTION', 0, 0);
+      g.fillStyle = '#D97757'; g.fillRect(-320 * U * s, 50 * U, 640 * U * s, 18 * U);
+      g.restore();
+  }},
+  { from: 3, to: 6, draw(t) {                        // grid of squares on a stagger
+      const r = rng(7);
+      const cols = W > H ? 12 : W === H ? 8 : 6, rows = 48 / cols;      // same 48 squares, reshaped per format
+      const cell = Math.min(W * 0.945 / cols, H * 0.72 / rows);
+      const x0 = (W - cols * cell) / 2 + cell / 2, y0 = (H - rows * cell) / 2 + cell / 2;
+      for (let i = 0; i < 48; i++) {
+        const x = x0 + (i % cols) * cell, y = y0 + Math.floor(i / cols) * cell;
+        const s = spring(t - i * 0.03 - r() * 0.1, 260, 20) * cell * 0.35;
+        g.fillStyle = i % 7 ? '#F0EEE6' : '#D97757';
+        g.fillRect(x - s, y - s, 2 * s, 2 * s);
+      }
+  }},
+  // ... more scenes: Opus appends here, one object per shot
+];
+
+function draw(t) {
+  frame();
+  g.fillStyle = '#141413'; g.fillRect(0, 0, W, H);
+  for (const s of SCENES) if (t >= s.from && t < s.to) s.draw(t - s.from);
+}
+window.seek = (t) => { draw(t); return true; };
+
+// Live preview in a normal browser, off during headless render
+if (!navigator.webdriver) {
+  const t0 = performance.now();
+  (function loop() { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })();
+}
+</script>

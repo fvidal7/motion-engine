@@ -1,0 +1,19 @@
+[
+  {"t": 0.016, "type": "thump"},
+  {"t": 1.65,  "type": "whoosh"},
+  {"t": 2.85,  "type": "thump"},
+  {"t": 3.58,  "type": "whoosh"},
+  {"t": 4.235, "type": "click"},
+  {"t": 4.704, "type": "pop"},
+  {"t": 5.641, "type": "thump"},
+  {"t": 6.11,  "type": "click"},
+  {"t": 6.579, "type": "click"},
+  {"t": 7.516, "type": "thump"},
+  {"t": 7.52,  "type": "pop"},
+  {"t": 9.2,   "type": "whoosh"},
+  {"t": 10.1,  "type": "whoosh"},
+  {"t": 11.15, "type": "whoosh"},
+  {"t": 12.7,  "type": "whoosh"},
+  {"t": 13.141, "type": "thump"},
+  {"t": 13.61, "type": "pop"}
+]
